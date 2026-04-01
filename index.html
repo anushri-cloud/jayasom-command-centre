@@ -442,6 +442,48 @@ input[type="date"]{font-family:'IBM Plex Mono',monospace;font-size:11px;}
 /* RISK FILTER + DATES */
 .risk-filter{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface2);}
 .risk-dates{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;margin-top:3px;}
+
+/* ===== NEW PIXEL-BASED GANTT ===== */
+.g-free-wrap{overflow-x:auto;border-radius:0 0 var(--r2) var(--r2);}
+.g-free-header{display:flex;border-bottom:2px solid var(--border);background:var(--surface2);position:sticky;top:0;z-index:5;}
+.g-free-label-hdr{width:180px;min-width:180px;padding:7px 12px;font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);border-right:1px solid var(--border);flex-shrink:0;font-weight:600;}
+.g-free-cols{display:flex;}
+.g-month-hdr{width:100px;min-width:100px;text-align:center;padding:7px 0;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:500;color:var(--muted);border-right:1px solid var(--border);}
+.g-month-hdr.today-m{background:rgba(21,112,239,0.07);color:var(--ip);font-weight:700;}
+.g-free-row{display:flex;align-items:center;border-bottom:1px solid var(--border);min-height:38px;}
+.g-free-row:hover{background:rgba(0,0,0,0.015);}
+.g-free-label{width:180px;min-width:180px;padding:5px 12px;font-size:12px;font-weight:500;border-right:1px solid var(--border);flex-shrink:0;cursor:text;outline:none;line-height:1.4;}
+.g-free-bars{position:relative;height:38px;min-width:1300px;flex:1;}
+.g-free-gridlines{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;pointer-events:none;}
+.g-free-gridline{width:100px;min-width:100px;border-right:1px solid var(--border);height:100%;}
+.g-free-gridline.today-m{background:rgba(21,112,239,0.05);border-right:2px solid rgba(21,112,239,0.25);}
+.gfb{position:absolute;top:6px;height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;cursor:grab;user-select:none;box-shadow:0 1px 3px rgba(0,0,0,0.18);overflow:hidden;white-space:nowrap;padding:0 16px;transition:box-shadow 0.1s;}
+.gfb:hover{box-shadow:0 2px 8px rgba(0,0,0,0.25);}
+.gfb.grabbing{cursor:grabbing;opacity:0.88;box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+.gfb-lh,.gfb-rh{position:absolute;top:0;width:12px;height:100%;cursor:ew-resize;background:rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;font-size:7px;color:rgba(255,255,255,0.7);flex-shrink:0;}
+.gfb-lh{left:0;border-radius:4px 0 0 4px;}
+.gfb-rh{right:0;border-radius:0 4px 4px 0;}
+.gfb-lh::before{content:'◂';}
+.gfb-rh::after{content:'▸';}
+.g-free-row-empty{display:flex;align-items:center;border-bottom:1px solid var(--border);min-height:38px;font-size:11px;color:var(--faint);padding:0 12px;font-style:italic;}
+.g-free-divider{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--surface2);border-bottom:1px solid var(--border);font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);position:sticky;left:0;}
+.gfb-today-line{position:absolute;top:0;width:2px;bottom:0;background:rgba(21,112,239,0.5);pointer-events:none;z-index:3;}
+
+/* DELAY DATE SPACING */
+.delay-date{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);flex-shrink:0;width:115px;padding-right:10px;}
+
+/* TASK TABLE COLUMN SORT */
+.t-hdr span{cursor:pointer;user-select:none;position:relative;}
+.t-hdr span:hover{color:var(--text);}
+.t-hdr span.sort-asc::after{content:' ▲';font-size:8px;color:var(--accent);}
+.t-hdr span.sort-desc::after{content:' ▼';font-size:8px;color:var(--accent);}
+.t-hdr span.col-filter{display:inline-flex;align-items:center;gap:3px;}
+
+/* SMART UPDATE PANEL */
+.smart-panel{background:linear-gradient(135deg,var(--accent-s),var(--ip-bg));border:1px solid var(--accent-m);border-radius:var(--r);padding:14px 18px;margin-bottom:16px;}
+.smart-panel-hdr{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.smart-ta{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12.5px;font-family:'Plus Jakarta Sans',sans-serif;resize:vertical;min-height:72px;outline:none;background:var(--surface);}
+.smart-ta:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-m);}
 </style>
 </head>
 <body>
@@ -451,10 +493,9 @@ input[type="date"]{font-family:'IBM Plex Mono',monospace;font-size:11px;}
     <div style="font-size:28px;margin-bottom:8px">🔐</div>
     <div style="font-size:17px;font-weight:700;margin-bottom:4px">Nexa Team Only</div>
     <div style="font-size:12px;color:var(--muted);margin-bottom:14px">This section is restricted to Nexa team members.</div>
-    <input class="pin-in" id="pin-in" type="password" maxlength="8" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPin()">
+    <input class="pin-in" id="pin-in" type="password" maxlength="16" placeholder="••••••••••••••••" onkeydown="if(event.key==='Enter')checkPin()">
     <button style="margin-top:10px;width:100%;padding:9px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600" onclick="checkPin()">Access</button>
     <div style="margin-top:8px;font-size:11px;color:var(--muted);cursor:pointer" onclick="closePinModal()">Cancel</div>
-    <div style="margin-top:8px;font-size:10px;color:var(--faint);font-family:'IBM Plex Mono',monospace">Hint: NEXA + year</div>
   </div>
 </div>
 
@@ -616,8 +657,8 @@ input[type="date"]{font-family:'IBM Plex Mono',monospace;font-size:11px;}
   <div class="ni" onclick="nav('upload')"><span class="ni-icon">📤</span>Client Upload</div>
   <div class="sb-foot">
     <div class="sb-date-badge">
-      <strong>31 Mar 2026</strong>
-      <span>Next call: 1 Apr (Wed) — HubSpot SDD Alignment II</span>
+      <strong>1 Apr 2026</strong>
+      <span>SDD Alignment II — complete ✅ · Next: Weekly Projects Call</span>
     </div>
   </div>
 </aside>
@@ -704,14 +745,14 @@ input[type="date"]{font-family:'IBM Plex Mono',monospace;font-size:11px;}
     <div style="width:130px;font-size:13px;font-weight:600;flex-shrink:0">Performance</div>
     <div style="flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden"><div style="height:100%;width:0%;background:#B54708;border-radius:3px"></div></div>
     <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--faint);width:32px;text-align:right;flex-shrink:0">—</div>
-    <div style="width:130px;text-align:right;flex-shrink:0"><span class="pill p-disc">💬 Awaiting Budget</span></div>
+    <div style="width:130px;text-align:right;flex-shrink:0"><span class="pill p-disc">💬 In Discussion</span></div>
   </div>
 
   <div onclick="nav('ws8')" style="display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--border);cursor:pointer;transition:background 0.1s" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
     <div style="width:130px;font-size:13px;font-weight:600;flex-shrink:0">Social Media</div>
     <div style="flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden"><div style="height:100%;width:0%;background:#C11574;border-radius:3px"></div></div>
     <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--faint);width:32px;text-align:right;flex-shrink:0">—</div>
-    <div style="width:130px;text-align:right;flex-shrink:0"><span class="pill p-disc">📋 Scope Near Final</span></div>
+    <div style="width:130px;text-align:right;flex-shrink:0"><span class="pill p-disc">💬 In Discussion</span></div>
   </div>
 
   <div onclick="nav('ws9')" style="display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--border);cursor:pointer;transition:background 0.1s" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
@@ -2433,7 +2474,7 @@ input[type="date"]{font-family:'IBM Plex Mono',monospace;font-size:11px;}
 <div class="panel" id="p-ws7">
 <div class="sh"><div><div class="sh-title">Performance Marketing</div><div class="sh-sub">Chirag Vyas · Imran Kapadia · Mohammad Yusuf Siddiqui</div></div><button class="btn btn-g btn-sm" onclick="openQAForWS('ws7')">+ Task</button></div>
 <div style="background:var(--disc-bg);border:1px solid var(--disc-b);border-radius:var(--r);padding:14px 18px;margin-bottom:14px">
-<div style="font-size:13px;font-weight:700;color:var(--disc);margin-bottom:4px">💬 In Discussion — Awaiting Budget Approval</div>
+<div style="font-size:13px;font-weight:700;color:var(--disc);margin-bottom:4px">💬 In Discussion</div>
 <div style="font-size:12.5px;color:var(--soft);margin-bottom:10px">Pre-launch strategy deck submitted. Budget decision pending from Karen / Carol / Razan. Scope sign-off required before campaigns begin.</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
   <div style="background:var(--surface);border:1px solid var(--disc-b);border-radius:7px;padding:10px 12px"><div style="font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:var(--disc);margin-bottom:5px">Pending Decisions</div>
@@ -2464,7 +2505,7 @@ input[type="date"]{font-family:'IBM Plex Mono',monospace;font-size:11px;}
 <div class="panel" id="p-ws8">
 <div class="sh"><div><div class="sh-title">Social Media</div><div class="sh-sub">Ceri Jewell · Jatin Mava</div></div><button class="btn btn-g btn-sm" onclick="openQAForWS('ws8')">+ Task</button></div>
 <div style="background:var(--disc-bg);border:1px solid var(--disc-b);border-radius:var(--r);padding:14px 18px;margin-bottom:14px">
-<div style="font-size:13px;font-weight:700;color:var(--disc);margin-bottom:4px">📋 Scope Progressing — Agreement Near Final</div>
+<div style="font-size:13px;font-weight:700;color:var(--disc);margin-bottom:4px">💬 In Discussion</div>
 <div style="font-size:12.5px;color:var(--soft);margin-bottom:10px">Social media scope agreed in principle (27 Mar call). Ceri to send final numbers to Carol for sign-off. Video-first strategy confirmed.</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
   <div style="background:var(--surface);border:1px solid var(--disc-b);border-radius:7px;padding:10px 12px"><div style="font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:var(--disc);margin-bottom:5px">Agreed Scope (Jayasom)</div>
@@ -2579,357 +2620,58 @@ input[type="date"]{font-family:'IBM Plex Mono',monospace;font-size:11px;}
 <div style="padding:7px 12px;border-top:1px solid var(--border);background:var(--surface2)"><button class="btn btn-g btn-sm" onclick="addBlockedRow()">+ Add Blocked Item</button></div>
 </div></div>
 <div class="panel" id="p-gantt">
-<div class="sh"><div><div class="sh-title">Gantt Timeline</div><div class="sh-sub">Drag bars · Click bar to comment · Edit task names directly · ★ = Today (Mar 26 2026)</div></div></div>
-<div style="background:var(--risk-bg);border:1px solid #FDCFAA;border-radius:var(--r);padding:10px 14px;margin-bottom:12px;font-size:12.5px;color:var(--risk)"><strong>⚠️ Active delays highlighted in amber · ⛔ Blocked items in red — see Project Delays section below</strong></div>
-<div class="g-section card" style="margin-bottom:10px"><div class="g-head"><div class="g-ws-name"><span style="width:8px;height:8px;border-radius:50%;background:#1570EF;display:inline-block"></span>Website & Design</div><span class="g-lu" id="glu-websit">Click bar to add comment</span></div>
-<div class="g-wrap"><table class="g-table"><thead><tr><th class="g-th label">Task</th>
-<th class="g-th">Oct 25</th>
-<th class="g-th">Nov 25</th>
-<th class="g-th">Dec 25</th>
-<th class="g-th">Jan 26</th>
-<th class="g-th">Feb 26</th>
-<th class="g-th today-col">Mar 26 </th>
-<th class="g-th">Apr 26</th>
-<th class="g-th">May 26</th>
-<th class="g-th">Jun 26</th>
-<th class="g-th">Jul 26</th>
-</tr></thead><tbody>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">LP Build & Go-Live</td>
-<td class="g-td g-cell"></td>
-<td class="g-td" colspan="2"><div class="g-cell"><div class="g-bar" style="background:#039855;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'LP Build & Go-Live')" onmousedown="startGanttDrag(event,this)">LP Build & Go-Live</div></div></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell today-col"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">Full Site Design</td>
-<td class="g-td g-cell"></td>
-<td class="g-td" colspan="5"><div class="g-cell"><div class="g-bar" style="background:#1570EF;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'Full Site Design')" onmousedown="startGanttDrag(event,this)">Full Site Design</div></div></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">Figma Wireframes</td>
-<td class="g-td g-cell"></td>
-<td class="g-td" colspan="5"><div class="g-cell"><div class="g-bar" style="background:#1570EF;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'Figma Wireframes')" onmousedown="startGanttDrag(event,this)">Figma Wireframes</div></div></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">Dev (pages)</td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td" colspan="3"><div class="g-cell"><div class="g-bar" style="background:#1570EF;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'Dev (pages)')" onmousedown="startGanttDrag(event,this)">Dev (pages)</div></div></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">⚠️ Karen approval delays</td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td today-col" colspan="1"><div class="g-cell"><div class="g-bar" style="background:#F79009;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'⚠️ Karen approval delays')" onmousedown="startGanttDrag(event,this)">⚠️ Karen approval delays</div></div></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-</tr>
-</tbody></table></div>
-<div class="g-add" onclick="addGanttRow(this,'Website & Design')">＋ Add task row</div></div>
-<div class="g-section card" style="margin-bottom:10px"><div class="g-head"><div class="g-ws-name"><span style="width:8px;height:8px;border-radius:50%;background:#039855;display:inline-block"></span>SEO & Content</div><span class="g-lu" id="glu-seo&">Click bar to add comment</span></div>
-<div class="g-wrap"><table class="g-table"><thead><tr><th class="g-th label">Task</th>
-<th class="g-th">Oct 25</th>
-<th class="g-th">Nov 25</th>
-<th class="g-th">Dec 25</th>
-<th class="g-th">Jan 26</th>
-<th class="g-th">Feb 26</th>
-<th class="g-th today-col">Mar 26 </th>
-<th class="g-th">Apr 26</th>
-<th class="g-th">May 26</th>
-<th class="g-th">Jun 26</th>
-<th class="g-th">Jul 26</th>
-</tr></thead><tbody>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">Content Strategy</td>
-<td class="g-td g-cell"></td>
-<td class="g-td" colspan="2"><div class="g-cell"><div class="g-bar" style="background:#039855;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'Content Strategy')" onmousedown="startGanttDrag(event,this)">Content Strategy</div></div></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell today-col"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">SEO Research</td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td" colspan="3"><div class="g-cell"><div class="g-bar" style="background:#039855;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'SEO Research')" onmousedown="startGanttDrag(event,this)">SEO Research</div></div></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">⚠️ Client content delay</td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td today-col" colspan="1"><div class="g-cell"><div class="g-bar" style="background:#F79009;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'⚠️ Client content delay')" onmousedown="startGanttDrag(event,this)">⚠️ Client content delay</div></div></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">Copywriting</td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td today-col" colspan="4"><div class="g-cell"><div class="g-bar" style="background:#039855;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'Copywriting')" onmousedown="startGanttDrag(event,this)">Copywriting</div></div></td>
-<td class="g-td g-cell"></td>
-</tr>
-</tbody></table></div>
-<div class="g-add" onclick="addGanttRow(this,'SEO & Content')">＋ Add task row</div></div>
-<div class="g-section card" style="margin-bottom:10px"><div class="g-head"><div class="g-ws-name"><span style="width:8px;height:8px;border-radius:50%;background:#D92D20;display:inline-block"></span>Booking Engine</div><span class="g-lu" id="glu-bookin">Click bar to add comment</span></div>
-<div class="g-wrap"><table class="g-table"><thead><tr><th class="g-th label">Task</th>
-<th class="g-th">Oct 25</th>
-<th class="g-th">Nov 25</th>
-<th class="g-th">Dec 25</th>
-<th class="g-th">Jan 26</th>
-<th class="g-th">Feb 26</th>
-<th class="g-th today-col">Mar 26 </th>
-<th class="g-th">Apr 26</th>
-<th class="g-th">May 26</th>
-<th class="g-th">Jun 26</th>
-<th class="g-th">Jul 26</th>
-</tr></thead><tbody>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">API Discovery</td>
-<td class="g-td g-cell"></td>
-<td class="g-td" colspan="3"><div class="g-cell"><div class="g-bar" style="background:#0891B2;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'API Discovery')" onmousedown="startGanttDrag(event,this)">API Discovery</div></div></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell today-col"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">Flow Design</td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td" colspan="3"><div class="g-cell"><div class="g-bar" style="background:#1570EF;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'Flow Design')" onmousedown="startGanttDrag(event,this)">Flow Design</div></div></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">⛔ Sandbox Blocked</td>
-<td class="g-td g-cell blocked-col"></td>
-<td class="g-td g-cell blocked-col"></td>
-<td class="g-td g-cell blocked-col"></td>
-<td class="g-td g-cell blocked-col"></td>
-<td class="g-td g-cell blocked-col"></td>
-<td class="g-td today-col" colspan="2"><div class="g-cell"><div class="g-bar" style="background:#D92D20;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'⛔ Sandbox Blocked')" onmousedown="startGanttDrag(event,this)">⛔ Sandbox Blocked</div></div></td>
-<td class="g-td g-cell blocked-col"></td>
-<td class="g-td g-cell blocked-col"></td>
-<td class="g-td g-cell blocked-col"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">Development</td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell today-col"></td>
-<td class="g-td" colspan="4"><div class="g-cell"><div class="g-bar" style="background:#D92D20;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'Development')" onmousedown="startGanttDrag(event,this)">Development</div></div></td>
-</tr>
-</tbody></table></div>
-<div class="g-add" onclick="addGanttRow(this,'Booking Engine')">＋ Add task row</div></div>
-<div class="g-section card" style="margin-bottom:10px"><div class="g-head"><div class="g-ws-name"><span style="width:8px;height:8px;border-radius:50%;background:#0891B2;display:inline-block"></span>Integrations</div><span class="g-lu" id="glu-integr">Click bar to add comment</span></div>
-<div class="g-wrap"><table class="g-table"><thead><tr><th class="g-th label">Task</th>
-<th class="g-th">Oct 25</th>
-<th class="g-th">Nov 25</th>
-<th class="g-th">Dec 25</th>
-<th class="g-th">Jan 26</th>
-<th class="g-th">Feb 26</th>
-<th class="g-th today-col">Mar 26 </th>
-<th class="g-th">Apr 26</th>
-<th class="g-th">May 26</th>
-<th class="g-th">Jun 26</th>
-<th class="g-th">Jul 26</th>
-</tr></thead><tbody>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">NDA + Access</td>
-<td class="g-td g-cell"></td>
-<td class="g-td" colspan="2"><div class="g-cell"><div class="g-bar" style="background:#039855;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'NDA + Access')" onmousedown="startGanttDrag(event,this)">NDA + Access</div></div></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell today-col"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">API Mapping</td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td" colspan="3"><div class="g-cell"><div class="g-bar" style="background:#0891B2;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'API Mapping')" onmousedown="startGanttDrag(event,this)">API Mapping</div></div></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">Custom APIs</td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell today-col"></td>
-<td class="g-td" colspan="4"><div class="g-cell"><div class="g-bar" style="background:#0891B2;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'Custom APIs')" onmousedown="startGanttDrag(event,this)">Custom APIs</div></div></td>
-</tr>
-</tbody></table></div>
-<div class="g-add" onclick="addGanttRow(this,'Integrations')">＋ Add task row</div></div>
-<div class="g-section card" style="margin-bottom:10px"><div class="g-head"><div class="g-ws-name"><span style="width:8px;height:8px;border-radius:50%;background:#6941C6;display:inline-block"></span>HubSpot Onboarding</div><span class="g-lu" id="glu-hubspo">Click bar to add comment</span></div>
-<div class="g-wrap"><table class="g-table"><thead><tr><th class="g-th label">Task</th>
-<th class="g-th">Oct 25</th>
-<th class="g-th">Nov 25</th>
-<th class="g-th">Dec 25</th>
-<th class="g-th">Jan 26</th>
-<th class="g-th">Feb 26</th>
-<th class="g-th today-col">Mar 26 </th>
-<th class="g-th">Apr 26</th>
-<th class="g-th">May 26</th>
-<th class="g-th">Jun 26</th>
-<th class="g-th">Jul 26</th>
-</tr></thead><tbody>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">Kickoff + Scope</td>
-<td class="g-td" colspan="2"><div class="g-cell"><div class="g-bar" style="background:#039855;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'Kickoff + Scope')" onmousedown="startGanttDrag(event,this)">Kickoff + Scope</div></div></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell today-col"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">Workshops 5x</td>
-<td class="g-td g-cell"></td>
-<td class="g-td" colspan="4"><div class="g-cell"><div class="g-bar" style="background:#039855;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'Workshops 5x')" onmousedown="startGanttDrag(event,this)">Workshops 5x</div></div></td>
-<td class="g-td g-cell today-col"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">SDD</td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td" colspan="2"><div class="g-cell"><div class="g-bar" style="background:#6941C6;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'SDD')" onmousedown="startGanttDrag(event,this)">SDD</div></div></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">⚠️ Sign-off delayed</td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td today-col" colspan="1"><div class="g-cell"><div class="g-bar" style="background:#F79009;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'⚠️ Sign-off delayed')" onmousedown="startGanttDrag(event,this)">⚠️ Sign-off delayed</div></div></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-<td class="g-td g-cell delay-col"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">Implementation</td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell today-col"></td>
-<td class="g-td" colspan="3"><div class="g-cell"><div class="g-bar" style="background:#6941C6;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'Implementation')" onmousedown="startGanttDrag(event,this)">Implementation</div></div></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">UAT + Training</td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell today-col"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td" colspan="2"><div class="g-cell"><div class="g-bar" style="background:#6941C6;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'UAT + Training')" onmousedown="startGanttDrag(event,this)">UAT + Training</div></div></td>
-</tr>
-</tbody></table></div>
-<div class="g-add" onclick="addGanttRow(this,'HubSpot Onboarding')">＋ Add task row</div></div>
-<div class="g-section card" style="margin-bottom:10px"><div class="g-head"><div class="g-ws-name"><span style="width:8px;height:8px;border-radius:50%;background:#B54708;display:inline-block"></span>Performance (In Discussion)</div><span class="g-lu" id="glu-perfor">Click bar to add comment</span></div>
-<div class="g-wrap"><table class="g-table"><thead><tr><th class="g-th label">Task</th>
-<th class="g-th">Oct 25</th>
-<th class="g-th">Nov 25</th>
-<th class="g-th">Dec 25</th>
-<th class="g-th">Jan 26</th>
-<th class="g-th">Feb 26</th>
-<th class="g-th today-col">Mar 26 </th>
-<th class="g-th">Apr 26</th>
-<th class="g-th">May 26</th>
-<th class="g-th">Jun 26</th>
-<th class="g-th">Jul 26</th>
-</tr></thead><tbody>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">Strategy Deck</td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td" colspan="2"><div class="g-cell"><div class="g-bar" style="background:#039855;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'Strategy Deck')" onmousedown="startGanttDrag(event,this)">Strategy Deck</div></div></td>
-<td class="g-td g-cell today-col"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">💬 Scope pending</td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td today-col" colspan="1"><div class="g-cell"><div class="g-bar" style="background:#6941C6;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'💬 Scope pending')" onmousedown="startGanttDrag(event,this)">💬 Scope pending</div></div></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-</tr>
-<tr class="g-tr"><td class="g-td label" contenteditable="true" spellcheck="false">Campaign Launch</td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td g-cell today-col"></td>
-<td class="g-td g-cell"></td>
-<td class="g-td" colspan="3"><div class="g-cell"><div class="g-bar" style="background:#B54708;left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'Campaign Launch')" onmousedown="startGanttDrag(event,this)">Campaign Launch</div></div></td>
-</tr>
-</tbody></table></div>
-<div class="g-add" onclick="addGanttRow(this,'Performance (In Discussion)')">＋ Add task row</div></div>
-<div class="card" style="margin-top:12px"><div style="padding:9px 13px;background:var(--risk-bg);border-bottom:1px solid #FDCFAA;font-family:'IBM Plex Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--risk);font-weight:600;display:flex;align-items:center;justify-content:space-between"><span>Project Delays — Oct 2025 to Mar 2026</span><button class="btn btn-xs" style="background:var(--surface);border:1px solid #FDCFAA;color:var(--risk)" onclick="addDelayRow()">+ Add</button></div>
+<div class="sh"><div><div class="sh-title">Gantt Timeline</div><div class="sh-sub">Drag bars anywhere · Resize with ◂ ▸ handles · Dbl-click to comment · Apr 2026 = Today</div></div></div>
+<div style="background:var(--risk-bg);border:1px solid #FDCFAA;border-radius:var(--r);padding:10px 14px;margin-bottom:12px;font-size:12.5px;color:var(--risk)"><strong>⚠️ Active delays in amber · ⛔ Blocked in red · Blue column = current month (Apr 2026)</strong></div>
+<div class="card" style="margin-bottom:10px;overflow:hidden">
+<div class="g-free-wrap" id="gantt-free">
+<div class="g-free-header">
+  <div class="g-free-label-hdr">Task</div>
+  <div class="g-free-cols">
+    <div class="g-month-hdr">Oct 25</div><div class="g-month-hdr">Nov 25</div><div class="g-month-hdr">Dec 25</div><div class="g-month-hdr">Jan 26</div><div class="g-month-hdr">Feb 26</div><div class="g-month-hdr">Mar 26</div><div class="g-month-hdr today-m">Apr 26</div><div class="g-month-hdr">May 26</div><div class="g-month-hdr">Jun 26</div><div class="g-month-hdr">Jul 26</div><div class="g-month-hdr">Aug 26</div><div class="g-month-hdr">Sep 26</div><div class="g-month-hdr">Oct 26</div>
+  </div>
+</div>
+
+<div class="g-free-divider"><span style="width:8px;height:8px;border-radius:50%;background:#1570EF;display:inline-block"></span>&nbsp;Website &amp; Design</div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">LP Build &amp; Go-Live</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:100px;width:200px;background:#039855" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'LP Build &amp; Go-Live')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>LP Build &amp; Go-Live<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">Full Site Design</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:100px;width:500px;background:#1570EF" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'Full Site Design')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>Full Site Design<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">Figma Wireframes</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:100px;width:500px;background:#1570EF" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'Figma Wireframes')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>Figma Wireframes<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">Dev (pages)</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:400px;width:300px;background:#1570EF" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'Dev (pages)')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>Dev (pages)<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">⚠️ Karen approval delays</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:500px;width:200px;background:#F79009" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'⚠️ Karen approval delays')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>⚠️ Karen approvals<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+
+<div class="g-free-divider"><span style="width:8px;height:8px;border-radius:50%;background:#039855;display:inline-block"></span>&nbsp;SEO &amp; Content</div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">Content Strategy</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:100px;width:200px;background:#039855" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'Content Strategy')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>Content Strategy<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">SEO Research</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:400px;width:300px;background:#039855" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'SEO Research')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>SEO Research<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">⚠️ Client content delay</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:500px;width:100px;background:#F79009" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'⚠️ Client content delay')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>⚠️ Content delay<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">Copywriting</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:500px;width:400px;background:#039855" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'Copywriting')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>Copywriting<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+
+<div class="g-free-divider"><span style="width:8px;height:8px;border-radius:50%;background:#D92D20;display:inline-block"></span>&nbsp;Booking Engine</div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">API Discovery</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:100px;width:300px;background:#0891B2" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'API Discovery')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>API Discovery<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">Flow Design</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:300px;width:300px;background:#1570EF" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'Flow Design')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>Flow Design<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">⛔ Sandbox Blocked</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:500px;width:200px;background:#D92D20" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'⛔ Sandbox Blocked')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>⛔ Sandbox Blocked<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">Development</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:600px;width:400px;background:#D92D20" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'Development')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>Development<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+
+<div class="g-free-divider"><span style="width:8px;height:8px;border-radius:50%;background:#0891B2;display:inline-block"></span>&nbsp;Integrations</div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">NDA + Access</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:100px;width:200px;background:#039855" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'NDA + Access')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>NDA + Access<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">API Mapping</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:300px;width:300px;background:#0891B2" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'API Mapping')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>API Mapping<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">Custom APIs</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:600px;width:400px;background:#0891B2" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'Custom APIs')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>Custom APIs<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+
+<div class="g-free-divider"><span style="width:8px;height:8px;border-radius:50%;background:#6941C6;display:inline-block"></span>&nbsp;HubSpot Onboarding</div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">Kickoff + Scope</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:0px;width:200px;background:#039855" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'Kickoff + Scope')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>Kickoff + Scope<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">Workshops 5x</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:100px;width:400px;background:#039855" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'Workshops 5x')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>Workshops 5x<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">SDD</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:400px;width:200px;background:#6941C6" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'SDD')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>SDD<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">⚠️ Sign-off delayed</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:500px;width:100px;background:#F79009" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'⚠️ Sign-off delayed')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>⚠️ Sign-off delay<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">Implementation</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:600px;width:300px;background:#6941C6" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'Implementation')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>Implementation<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">UAT + Training</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:800px;width:200px;background:#6941C6" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'UAT + Training')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>UAT + Training<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+
+<div class="g-free-divider"><span style="width:8px;height:8px;border-radius:50%;background:#B54708;display:inline-block"></span>&nbsp;Performance (In Discussion)</div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">Strategy Deck</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:300px;width:200px;background:#039855" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'Strategy Deck')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>Strategy Deck<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">💬 Scope pending</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:500px;width:200px;background:#6941C6" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'💬 Scope pending')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>💬 Scope pending<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+<div class="g-free-row"><div class="g-free-label" contenteditable="true" spellcheck="false">Campaign Launch</div><div class="g-free-bars"><div class="g-free-gridlines"><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline today-m"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div><div class="g-free-gridline"></div></div><div class="gfb" style="left:700px;width:300px;background:#B54708" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'Campaign Launch')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>Campaign Launch<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div></div>
+</div>
+<div class="g-add" onclick="addGanttFreeRow()" style="padding:9px 14px;border-top:1px solid var(--border);background:var(--surface2);cursor:pointer;font-size:12px;color:var(--muted);font-family:'IBM Plex Mono',monospace;letter-spacing:0.05em">＋ Add task row</div>
+</div><!-- end card -->
+
+<div class="card" style="margin-top:12px"><div style="padding:9px 13px;background:var(--risk-bg);border-bottom:1px solid #FDCFAA;font-family:'IBM Plex Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--risk);font-weight:600;display:flex;align-items:center;justify-content:space-between"><span>Project Delays — From Oct 2025</span><button class="btn btn-xs" style="background:var(--surface);border:1px solid #FDCFAA;color:var(--risk)" onclick="addDelayRow()">+ Add</button></div>
 <div class="delay-entry"><div class="delay-date">Nov 2025</div><span class="vh-tag vt-cl" style="flex-shrink:0">Client</span><div class="delay-body" contenteditable="true" spellcheck="false">Sitemap approval delayed — Karen not responding. Ceri escalated Nov 27.</div></div>
 <div class="delay-entry"><div class="delay-date">Nov–Dec 2025</div><span class="vh-tag vt-cl" style="flex-shrink:0">Client</span><div class="delay-body" contenteditable="true" spellcheck="false">Concept + brand guidelines pending. No VML assets. Dec meetings with VML resolved.</div></div>
 <div class="delay-entry"><div class="delay-date">Nov–Dec 2025</div><span class="vh-tag vt-cl" style="flex-shrink:0">Client</span><div class="delay-body" contenteditable="true" spellcheck="false">HubSpot portal — Saudi entity registration issue. Eventually resolved Dec 2025.</div></div>
@@ -3350,8 +3092,8 @@ input[type="date"]{font-family:'IBM Plex Mono',monospace;font-size:11px;}
 // ===== NAVIGATION =====
 const PANELS=['ov','all-tasks','comp','ws1','ws2','ws3','ws4','ws5','ws6','ws7','ws8','ws9','pending','rework','blocked','gantt','version','risks','links','meetings','contacts','upload'];
 const PIN_PROTECTED=['version','links','meetings'];
-const EXPORT_PIN='NEXA2026';
-const MAIN_PIN='NEXA2026';
+const EXPORT_PIN='NexaNexa@2026';
+const MAIN_PIN='NexaNexa@2026';
 let unlocked=new Set();
 let pendTarget=null;
 const TITLES={
@@ -3631,6 +3373,22 @@ function cycleStatus(btn,e){
   SC.forEach(s=>btn.classList.remove(s.c));
   btn.classList.add(SC[nxt].c);btn.textContent=SC[nxt].l;
   toast('Status → '+SC[nxt].l);
+  if(SC[nxt].c==='p-rw'){
+    const row=btn.closest('.t-row');
+    if(row){
+      const rlist=document.getElementById('rework-list');
+      if(rlist){
+        const clone=row.cloneNode(true);
+        const ws=row.closest('.panel')?.querySelector('.sh-title')?.textContent||'—';
+        if(!clone.children[1]||clone.children[1].textContent.trim()===''){
+          const wscell=clone.children[1]||document.createElement('div');
+          wscell.textContent=ws;wscell.className='tc mono';
+        }
+        rlist.appendChild(clone);
+        toast('🔁 Task copied to Rework panel');
+      }
+    }
+  }
 }
 
 // ===== PEOPLE PICKER =====
@@ -3655,6 +3413,13 @@ const ALL_PEOPLE=[
   {n:'Khaled Koro',i:'KK',c:'av-b',e:'khaled.koro@jayasom.com'},
   {n:'Kannan Nettath',i:'KN',c:'av-y',e:'kannan.nettath@jayasom.com'},
   {n:'Carol Elhadi',i:'CE',c:'av-g',e:'carol.elhadi@jayasom.com'},
+  {n:'Sascha Hemmann',i:'SH',c:'av-b',e:'sascha.hemmann@jayasom.com'},
+  {n:'Razan Bader',i:'RB',c:'av-m',e:'razan.bader@jayasom.com'},
+  {n:'Kanrawee Sae Hong',i:'KS',c:'av-y',e:'kanrawee@jayasom.com'},
+  {n:'Houssem Guesmi',i:'HG',c:'av-g',e:'houssem.guesmi@jayasom.com'},
+  {n:'Mohammad Al-Rahahlah',i:'MA',c:'av-b',e:'mohammad@jayasom.com'},
+  {n:'Wanwisa Toncharoen',i:'WT',c:'av-p',e:'wanwisa@chiva-som.com'},
+  {n:'Mohammad Yusuf Siddiqui',i:'MY',c:'av-r',e:'yusuf@digitalnexa.com'},
 ];
 let ppTarget=null;
 function openPP(btn){
@@ -3888,45 +3653,54 @@ function addTableRow(btn){
   tbl.insertBefore(row,btn.parentElement);toast('Row added');
 }
 
-// ===== GANTT =====
-let gDrag=null,gResizing=null;
-function startGanttDrag(e,bar){
-  if(e.target.classList.contains('g-bar-resize')||e.target.classList.contains('g-bar-start-resize'))return;
-  e.preventDefault();gDrag={bar,startX:e.clientX,startLeft:parseInt(bar.style.marginLeft)||0};
-  bar.classList.add('drag');
-  document.addEventListener('mousemove',onGanttMove);document.addEventListener('mouseup',endGanttDrag);
-}
-function onGanttMove(e){
-  if(!gDrag&&!gResizing)return;
-  if(gDrag){
-    const dx=e.clientX-gDrag.startX;
-    const cell=gDrag.bar.closest('td');
-    const cellW=cell?cell.offsetWidth:55;
-    const colStep=cellW;
-    const newLeft=Math.max(0,Math.min(gDrag.startLeft+dx,cellW-20));
-    gDrag.bar.style.left=newLeft+'px';
-    gDrag.bar.style.marginLeft='0';
-  }
-  if(gResizing){
-    const dx=e.clientX-gResizing.startX;
-    const newW=Math.max(28,gResizing.startW+dx);
-    gResizing.bar.style.width=newW+'px';
-    gResizing.bar.style.right='auto';
-  }
-}
-function endGanttDrag(){
-  if(gDrag){gDrag.bar.classList.remove('drag');gDrag=null;}
-  if(gResizing){gResizing.bar.classList.remove('drag');gResizing=null;}
-  document.removeEventListener('mousemove',onGanttMove);
-  document.removeEventListener('mouseup',endGanttDrag);
-}
-function startGanttResize(e,bar,side){
+// ===== GANTT (pixel-based, unlimited drag + resize) =====
+let gfb_drag=null;
+const GFB_MIN_W=30;
+function gfbStart(e,bar){
+  if(e.target.classList.contains('gfb-lh')||e.target.classList.contains('gfb-rh'))return;
   e.preventDefault();e.stopPropagation();
-  gResizing={bar,startX:e.clientX,startW:bar.offsetWidth,side};
-  bar.classList.add('drag');
-  document.addEventListener('mousemove',onGanttMove);
-  document.addEventListener('mouseup',endGanttDrag);
+  bar.classList.add('grabbing');
+  gfb_drag={type:'move',bar,startX:e.clientX,origLeft:parseFloat(bar.style.left)||0};
+  document.addEventListener('mousemove',gfbMove);document.addEventListener('mouseup',gfbEnd);
 }
+function gfbResizeStart(e,handle,side){
+  e.preventDefault();e.stopPropagation();
+  const bar=handle.closest('.gfb');
+  bar.classList.add('grabbing');
+  gfb_drag={type:'resize',side,bar,startX:e.clientX,origLeft:parseFloat(bar.style.left)||0,origW:bar.offsetWidth};
+  document.addEventListener('mousemove',gfbMove);document.addEventListener('mouseup',gfbEnd);
+}
+function gfbMove(e){
+  if(!gfb_drag)return;
+  const dx=e.clientX-gfb_drag.startX;
+  if(gfb_drag.type==='move'){
+    gfb_drag.bar.style.left=(gfb_drag.origLeft+dx)+'px';
+  } else {
+    if(gfb_drag.side==='r'){
+      gfb_drag.bar.style.width=Math.max(GFB_MIN_W,gfb_drag.origW+dx)+'px';
+    } else {
+      const newW=Math.max(GFB_MIN_W,gfb_drag.origW-dx);
+      if(newW>GFB_MIN_W){gfb_drag.bar.style.left=(gfb_drag.origLeft+dx)+'px';gfb_drag.bar.style.width=newW+'px';}
+    }
+  }
+}
+function gfbEnd(){
+  if(gfb_drag){gfb_drag.bar.classList.remove('grabbing');gfb_drag=null;}
+  document.removeEventListener('mousemove',gfbMove);document.removeEventListener('mouseup',gfbEnd);
+}
+function addGanttFreeRow(){
+  const name=prompt('New task name:');if(!name)return;
+  const color=prompt('Bar colour (hex, e.g. #1570EF):')||'#1570EF';
+  const startM=parseInt(prompt('Start month (0=Oct25, 3=Jan26, 6=Apr26...):')||'6');
+  const dur=parseInt(prompt('Duration in months:')||'2');
+  const wrap=document.getElementById('gantt-free');if(!wrap)return;
+  const gls='<div class="g-free-gridlines">'+Array.from({length:13},(_,i)=>`<div class="g-free-gridline${i===6?' today-m':''}"></div>`).join('')+'</div>';
+  const row=document.createElement('div');row.className='g-free-row';
+  row.innerHTML=`<div class="g-free-label" contenteditable="true" spellcheck="false">${name}</div><div class="g-free-bars">${gls}<div class="gfb" style="left:${startM*100}px;width:${dur*100}px;background:${color}" onmousedown="gfbStart(event,this)" ondblclick="openBarCmt(this,'${name}')"><div class="gfb-lh" onmousedown="gfbResizeStart(event,this,'l')"></div>${name}<div class="gfb-rh" onmousedown="gfbResizeStart(event,this,'r')"></div></div></div>`;
+  wrap.appendChild(row);toast('Row added: '+name);
+}
+// Legacy stubs
+function startGanttDrag(){}function startGanttResize(){}
 
 let barTarget=null;
 function openBarCmt(bar,name){
@@ -3945,25 +3719,7 @@ function saveBarCmt(){
   if(barTarget&&ta.value){barTarget.dataset.cmt=ta.value;barTarget.title=ta.value;barTarget.style.outline='2px solid rgba(255,255,255,0.6)';}
   document.getElementById('bar-cmt').classList.remove('open');toast('Comment saved on bar');
 }
-function addGanttRow(btn,wsName){
-  const name=prompt('New task name:');if(!name)return;
-  const tbody=btn.previousElementSibling.querySelector('tbody');if(!tbody)return;
-  const cols=tbody.closest('table').querySelectorAll('thead th').length;
-  const tr=document.createElement('tr');tr.className='g-tr';
-  let c=`<td class="g-td label" contenteditable="true" spellcheck="false">${name}</td>`;
-  for(let i=1;i<cols;i++)c+='<td class="g-td g-cell"></td>';
-  tr.innerHTML=c;tbody.appendChild(tr);
-  // Ask which column to place bar
-  const col=parseInt(prompt('Start column (1=Oct25, 2=Nov25... 6=Mar26):')||'6');
-  const span=parseInt(prompt('Duration (number of months):')||'2');
-  const td=tr.querySelectorAll('td')[col];
-  if(td){
-    td.colSpan=span;
-    td.innerHTML=`<div class="g-cell"><div class="g-bar" style="background:var(--accent);left:0;right:0;width:auto;position:relative" onclick="openBarCmt(this,'${name}')" onmousedown="startGanttDrag(event,this)">${name}</div></div>`;
-    for(let i=col+1;i<Math.min(col+span,tr.querySelectorAll('td').length);i++)tr.querySelectorAll('td')[i].remove();
-  }
-  toast('Row + bar added: '+name);
-}
+function addGanttRow(){addGanttFreeRow();}
 
 // ===== CLIENT UPLOAD =====
 function postUploadNote(){
@@ -4052,18 +3808,53 @@ document.addEventListener('click',e=>{
 // Close QA modal on backdrop
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeQA();const pov=document.getElementById('pin-ov');if(pov)pov.classList.remove('open');}});
 
+// ===== TABLE COLUMN SORT =====
+function sortTCol(th,hdr,colIdx){
+  const asc=th.classList.contains('sort-asc');
+  hdr.querySelectorAll('span').forEach(s=>s.classList.remove('sort-asc','sort-desc'));
+  th.classList.add(asc?'sort-desc':'sort-asc');
+  const wrap=hdr.parentElement;
+  const rows=[...wrap.querySelectorAll(':scope > .t-row')];
+  rows.sort((a,b)=>{
+    const ac=a.children[colIdx]?.textContent?.trim()||'';
+    const bc=b.children[colIdx]?.textContent?.trim()||'';
+    const dir=asc?-1:1;
+    return dir*ac.localeCompare(bc,undefined,{numeric:true,sensitivity:'base'});
+  });
+  rows.forEach(r=>wrap.appendChild(r));
+}
+
 // ===== INIT =====
 window.addEventListener('DOMContentLoaded',()=>{
   // Set task count
   const rows=document.querySelectorAll('#p-all-tasks .t-row');
   const cnt=document.getElementById('f-count');if(cnt&&rows.length)cnt.textContent=rows.length+' tasks';
+
+  // Populate ALL note-person selects from ALL_PEOPLE (all users)
+  document.querySelectorAll('select[id^="nw-"]').forEach(sel=>{
+    sel.innerHTML=ALL_PEOPLE.map(p=>`<option value="${p.n}">${p.n}</option>`).join('');
+  });
+
+  // Give all Cancel buttons in note forms explicit type=button (prevent any form submit)
+  document.querySelectorAll('.note-form button').forEach(btn=>{
+    btn.setAttribute('type','button');
+  });
+
+  // Table column sort — wire up all t-hdr spans
+  document.querySelectorAll('.t-hdr').forEach(hdr=>{
+    hdr.querySelectorAll('span').forEach((th,idx)=>{
+      th.style.cursor='pointer';th.title='Click to sort';
+      th.addEventListener('click',()=>sortTCol(th,hdr,idx));
+    });
+  });
+
   // Inject "Notes" button into each task row in all-tasks
   document.querySelectorAll('#p-all-tasks .t-row').forEach(row=>{
     const lastCell=row.querySelector('div:last-child');
     if(lastCell&&!lastCell.querySelector('.note-toggle-btn')){
       const btn=document.createElement('button');
       btn.className='add-link-btn note-toggle-btn';btn.style.cssText='margin-top:2px;display:block';
-      btn.textContent='💬 Notes';btn.onclick=function(){toggleTaskNotes(this);};
+      btn.textContent='💬 Notes';btn.type='button';btn.onclick=function(){toggleTaskNotes(this);};
       lastCell.appendChild(btn);
     }
   });
